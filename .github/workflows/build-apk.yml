@@ -15,7 +15,7 @@ jobs:
           distribution: temurin
           java-version: 17
 
-      - uses: android-actions/setup-android@v3
+      # ubuntu-latest already ships the Android SDK (ANDROID_HOME) with licenses accepted.
 
       - name: Unit tests + build APKs
         run: |
