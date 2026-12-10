@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 320x180 Android TV launcher banner: green field, gold frame and stars -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="320dp" android:height="180dp"
+    android:viewportWidth="320" android:viewportHeight="180">
+    <path android:fillColor="#040806" android:pathData="M0,0 H320 V180 H0 Z" />
+    <path android:fillColor="#0A2A1B" android:pathData="M8,8 H312 V172 H8 Z" />
+    <path android:strokeColor="#D4AF37" android:strokeWidth="3" android:pathData="M14,14 H306 V166 H14 Z" />
+    <!-- big centre star -->
+    <path android:fillColor="#D4AF37" android:pathData="M132,62 H188 V118 H132 Z" />
+    <path android:fillColor="#D4AF37" android:pathData="M160,50.4 L199.6,90 L160,129.6 L120.4,90 Z" />
+    <path android:fillColor="#0A2A1B" android:pathData="M160,72 A18,18 0 1,1 159.99,72 Z" />
+    <path android:fillColor="#F1E2B0" android:pathData="M160,80 A10,10 0 1,1 159.99,80 Z" />
+    <!-- side stars -->
+    <path android:fillColor="#99D4AF37" android:pathData="M58,80 H78 V100 H58 Z" />
+    <path android:fillColor="#99D4AF37" android:pathData="M68,75.9 L82.1,90 L68,104.1 L53.9,90 Z" />
+    <path android:fillColor="#99D4AF37" android:pathData="M242,80 H262 V100 H242 Z" />
+    <path android:fillColor="#99D4AF37" android:pathData="M252,75.9 L266.1,90 L252,104.1 L237.9,90 Z" />
+    <path android:strokeColor="#66D4AF37" android:strokeWidth="2" android:pathData="M86,90 H116 M204,90 H234" />
+</vector>

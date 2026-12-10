@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Gold eight-pointed star (Rub el Hizb style) -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp" android:height="108dp"
+    android:viewportWidth="108" android:viewportHeight="108">
+    <path android:fillColor="#D4AF37" android:pathData="M33,33 H75 V75 H33 Z" />
+    <path android:fillColor="#D4AF37" android:pathData="M54,24.3 L83.7,54 L54,83.7 L24.3,54 Z" />
+    <path android:fillColor="#0A2A1B" android:pathData="M54,40 A14,14 0 1,1 53.99,40 Z" />
+    <path android:fillColor="#F1E2B0" android:pathData="M54,46 A8,8 0 1,1 53.99,46 Z" />
+</vector>
