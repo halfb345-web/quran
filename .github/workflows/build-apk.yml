@@ -4,6 +4,9 @@ on:
   push:
   workflow_dispatch:
 
+permissions:
+  contents: write
+
 jobs:
   build:
     runs-on: ubuntu-latest
@@ -27,3 +30,16 @@ jobs:
         with:
           name: JalilQuran-APK
           path: app/build/outputs/apk/**/*.apk
+
+      # Public download page: https://github.com/<owner>/<repo>/releases/latest
+      - name: Publish release
+        if: github.ref == 'refs/heads/main'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          cp app/build/outputs/apk/release/app-release.apk JalilQuran.apk
+          TAG="v1.0.${{ github.run_number }}"
+          gh release create "$TAG" JalilQuran.apk \
+            --title "القرآن الكريم – خالد الجليل $TAG" \
+            --notes "ثبّت JalilQuran.apk على الهاتف أو Android TV. حمّل السور مرة واحدة ثم استمع دون إنترنت." \
+            --latest
