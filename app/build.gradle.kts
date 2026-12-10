@@ -17,6 +17,17 @@ android {
         versionName = "1.0.0"
     }
 
+    val keystoreFile = rootProject.file("release.jks")
+    val keystorePassword = System.getenv("KEYSTORE_PASSWORD")
+    if (keystoreFile.exists() && !keystorePassword.isNullOrEmpty()) {
+        signingConfigs.create("fixed") {
+            storeFile = keystoreFile
+            storePassword = keystorePassword
+            keyAlias = System.getenv("KEY_ALIAS") ?: "jalilquran"
+            keyPassword = keystorePassword
+        }
+    }
+
     buildTypes {
         release {
             // R8 is off so the release build behaves exactly like the tested debug build.
@@ -24,7 +35,7 @@ android {
             proguardFiles(getDefaultProguardFile("proguard-android-optimize.txt"), "proguard-rules.pro")
             // Signed with the debug key so the APK installs directly (sideload / TV).
             // Replace with your own keystore before publishing to Google Play.
-            signingConfig = signingConfigs.getByName("debug")
+            signingConfig = signingConfigs.findByName("fixed") ?: signingConfigs.getByName("debug")
         }
     }
 
