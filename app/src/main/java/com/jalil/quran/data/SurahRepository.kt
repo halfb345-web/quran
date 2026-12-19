@@ -26,7 +26,7 @@ class SurahRepository(private val context: Context, val dao: SurahDao) {
 
     suspend fun ensureSeeded() {
         if (dao.count() < SurahCatalog.COUNT) {
-            dao.insertAll((1..SurahCatalog.COUNT).map { SurahEntity(it, SurahCatalog.name(it)) })
+            dao.insertAll(SurahCatalog.NUMBERS.map { SurahEntity(it, SurahCatalog.name(it)) })
         }
     }
 

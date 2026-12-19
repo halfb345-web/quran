@@ -32,7 +32,7 @@ jobs:
           KEYSTORE_PASSWORD: ${{ secrets.KEYSTORE_PASSWORD }}
         run: |
           chmod +x gradlew
-          ./gradlew --no-daemon testDebugUnitTest assembleDebug assembleRelease
+          ./gradlew --no-daemon testFullDebugUnitTest assembleFullDebug assembleFullRelease assembleBaqaraRelease
 
       - name: Upload APKs
         uses: actions/upload-artifact@v4
@@ -46,9 +46,10 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          cp app/build/outputs/apk/release/app-release.apk JalilQuran.apk
+          cp app/build/outputs/apk/full/release/app-full-release.apk JalilQuran.apk
+          cp app/build/outputs/apk/baqara/release/app-baqara-release.apk Baqara.apk
           TAG="v1.0.${{ github.run_number }}"
-          gh release create "$TAG" JalilQuran.apk \
+          gh release create "$TAG" JalilQuran.apk Baqara.apk \
             --title "القرآن الكريم – خالد الجليل $TAG" \
-            --notes "ثبّت JalilQuran.apk على الهاتف أو Android TV. حمّل السور مرة واحدة ثم استمع دون إنترنت." \
+            --notes "Baqara.apk = سورة البقرة وحدها. ثبّت JalilQuran.apk على الهاتف أو Android TV. حمّل السور مرة واحدة ثم استمع دون إنترنت." \
             --latest

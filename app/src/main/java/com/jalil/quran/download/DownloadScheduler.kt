@@ -8,6 +8,7 @@ import androidx.work.NetworkType
 import androidx.work.OneTimeWorkRequestBuilder
 import androidx.work.WorkManager
 import androidx.work.workDataOf
+import com.jalil.quran.data.SurahCatalog
 import java.util.concurrent.TimeUnit
 
 object DownloadScheduler {
@@ -15,7 +16,7 @@ object DownloadScheduler {
     const val KEY_SURAHS = "surahs"
 
     fun downloadAll(context: Context) =
-        enqueue(context, "download_all", (1..114).toList())
+        enqueue(context, "download_all", SurahCatalog.NUMBERS)
 
     fun downloadOne(context: Context, number: Int) =
         enqueue(context, "download_$number", listOf(number))

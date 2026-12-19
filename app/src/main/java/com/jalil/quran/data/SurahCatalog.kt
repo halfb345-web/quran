@@ -25,7 +25,14 @@ object SurahCatalog {
         "الفلق", "الناس",
     )
 
-    const val COUNT = 114
+    /** Surahs shipped in this edition: all 114, or a single one (e.g. Al-Baqarah) for the single-surah app. */
+    val NUMBERS: List<Int> =
+        if (com.jalil.quran.BuildConfig.ONLY_SURAH > 0) listOf(com.jalil.quran.BuildConfig.ONLY_SURAH)
+        else (1..114).toList()
+
+    val COUNT: Int get() = NUMBERS.size
+
+    val IS_SINGLE: Boolean get() = NUMBERS.size == 1
 
     fun name(number: Int): String = NAMES.getOrElse(number - 1) { "" }
 

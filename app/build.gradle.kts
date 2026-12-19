@@ -45,7 +45,26 @@ android {
     }
     kotlinOptions { jvmTarget = "17" }
 
-    buildFeatures { compose = true }
+    flavorDimensions += "edition"
+    productFlavors {
+        // Full Quran app (keeps the original applicationId so updates install in place).
+        create("full") {
+            dimension = "edition"
+            buildConfigField("int", "ONLY_SURAH", "0")
+        }
+        // Separate app: Surat Al-Baqarah only, Sheikh Khalid Al-Jalil.
+        create("baqara") {
+            dimension = "edition"
+            applicationIdSuffix = ".baqara"
+            versionNameSuffix = "-baqara"
+            buildConfigField("int", "ONLY_SURAH", "2")
+        }
+    }
+
+    buildFeatures {
+        compose = true
+        buildConfig = true
+    }
 
     testOptions { unitTests.isReturnDefaultValues = true }
 }

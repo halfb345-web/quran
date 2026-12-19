@@ -34,7 +34,7 @@ class DownloadWorker(context: Context, params: WorkerParameters) : CoroutineWork
 
     override suspend fun doWork(): Result {
         val numbers = inputData.getIntArray(DownloadScheduler.KEY_SURAHS)?.toList()
-            ?: (1..SurahCatalog.COUNT).toList()
+            ?: SurahCatalog.NUMBERS
         repo.ensureSeeded()
 
         val pending = numbers.filter { repo.dao.get(it)?.status != DownloadStatus.DOWNLOADED }

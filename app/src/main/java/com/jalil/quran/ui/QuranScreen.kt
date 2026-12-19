@@ -158,7 +158,7 @@ private fun Header() {
         OrnamentLine()
         Spacer(Modifier.height(8.dp))
         Text(
-            "القرآن الكريم",
+            if (SurahCatalog.IS_SINGLE) "سورة ${SurahCatalog.name(SurahCatalog.NUMBERS.first())}" else "القرآن الكريم",
             color = QGold,
             fontSize = if (isTv) 52.sp else 38.sp,
             fontWeight = FontWeight.Bold,
@@ -169,7 +169,7 @@ private fun Header() {
             fontSize = if (isTv) 26.sp else 19.sp,
             fontWeight = FontWeight.SemiBold,
         )
-        Text("المصحف المرتّل كاملاً – ١١٤ سورة", color = QMuted, fontSize = if (isTv) 18.sp else 13.sp)
+        Text(if (SurahCatalog.IS_SINGLE) "السورة كاملة – ٢٨٦ آية" else "المصحف المرتّل كاملاً – ١١٤ سورة", color = QMuted, fontSize = if (isTv) 18.sp else 13.sp)
         Spacer(Modifier.height(8.dp))
         OrnamentLine()
     }
@@ -190,9 +190,9 @@ private fun LibraryActions(
         GoldButton(
             text = when {
                 downloading -> "إيقاف التحميل"
-                allDone -> "جميع السور محمّلة"
+                allDone -> if (SurahCatalog.IS_SINGLE) "السورة محمّلة" else "جميع السور محمّلة"
                 downloadedCount > 0 -> "استكمال تحميل جميع السور"
-                else -> "تحميل جميع السور"
+                else -> if (SurahCatalog.IS_SINGLE) "تحميل السورة" else "تحميل جميع السور"
             },
             icon = when {
                 downloading -> Icons.Filled.Stop
@@ -206,7 +206,7 @@ private fun LibraryActions(
     val status: @Composable (Modifier) -> Unit = { m ->
         Column(m) {
             Text(
-                "المحمّل: $downloadedCount من $total سورة",
+                if (SurahCatalog.IS_SINGLE) "المحمّل: $downloadedCount من $total" else "المحمّل: $downloadedCount من $total سورة",
                 color = QGold, fontWeight = FontWeight.Bold, fontSize = if (isTv) 20.sp else 15.sp,
             )
             Spacer(Modifier.height(6.dp))
@@ -218,7 +218,7 @@ private fun LibraryActions(
             )
             Spacer(Modifier.height(6.dp))
             Text(
-                if (allDone) "✓ المصحف كامل على جهازك – يعمل دون إنترنت"
+                if (allDone) (if (SurahCatalog.IS_SINGLE) "✓ السورة على جهازك – تعمل دون إنترنت" else "✓ المصحف كامل على جهازك – يعمل دون إنترنت")
                 else "حمّل السور مرة واحدة ثم استمع دون إنترنت نهائياً",
                 color = if (allDone) QOk else QMuted,
                 fontSize = if (isTv) 16.sp else 12.sp,
