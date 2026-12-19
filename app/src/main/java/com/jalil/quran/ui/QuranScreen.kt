@@ -95,6 +95,8 @@ fun QuranScreen(vm: MainViewModel) {
     ) {
         PatternBackground()
         Column(Modifier.fillMaxSize().statusBarsPadding().navigationBarsPadding()) {
+            // Player controls sit at the TOP so they are always visible when the app opens.
+            if (player.currentNumber != null) PlayerPanel(player, vm)
             LazyVerticalGrid(
                 columns = GridCells.Adaptive(if (isTv) 300.dp else 280.dp),
                 modifier = Modifier.weight(1f).fillMaxWidth(),
@@ -123,7 +125,6 @@ fun QuranScreen(vm: MainViewModel) {
                     )
                 }
             }
-            if (player.currentNumber != null) PlayerPanel(player, vm)
         }
     }
 
