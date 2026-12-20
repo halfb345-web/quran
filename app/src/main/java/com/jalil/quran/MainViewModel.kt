@@ -12,6 +12,8 @@ import androidx.media3.session.MediaController
 import androidx.media3.session.SessionToken
 import androidx.work.WorkManager
 import com.google.common.util.concurrent.ListenableFuture
+import com.jalil.quran.data.AyahData
+import com.jalil.quran.data.AyahRepository
 import com.jalil.quran.data.DownloadStatus
 import com.jalil.quran.data.SurahEntity
 import com.jalil.quran.data.isDownloaded
@@ -50,6 +52,12 @@ class MainViewModel(app: Application) : AndroidViewModel(app) {
     private val _player = MutableStateFlow(PlayerUiState())
     val player: StateFlow<PlayerUiState> = _player.asStateFlow()
 
+    private val _ayah = MutableStateFlow<AyahData?>(null)
+    /** Ayah texts + timings of the surah being played (null if its text isn't bundled). */
+    val ayah: StateFlow<AyahData?> = _ayah.asStateFlow()
+    private var ayahKey: Pair<Int, Boolean>? = null
+    private val hasText = HashMap<Int, Boolean>()
+
     private var controllerFuture: ListenableFuture<MediaController>? = null
     private var controller: MediaController? = null
 
@@ -70,7 +78,7 @@ class MainViewModel(app: Application) : AndroidViewModel(app) {
         viewModelScope.launch {
             while (isActive) {
                 refresh()
-                delay(500)
+                delay(200)
             }
         }
         // Keep the playlist in sync with newly downloaded / deleted surahs.
@@ -177,6 +185,25 @@ class MainViewModel(app: Application) : AndroidViewModel(app) {
             durationMs = if (duration == C.TIME_UNSET) 0L else duration,
             repeatMode = c.repeatMode,
         )
+        updateAyahData(_player.value)
+    }
+
+    /** Loads ayah text/timings when the surah changes, and again once its duration is known. */
+    private fun updateAyahData(p: PlayerUiState) {
+        val n = p.currentNumber
+        if (n == null || !hasText.getOrPut(n) { AyahRepository.hasText(getApplication(), n) }) {
+            ayahKey = null; _ayah.value = null; return
+        }
+        if (p.durationMs <= 0) return  // wait until the duration is known
+        val key = n to true
+        if (key == ayahKey) return
+        ayahKey = key
+        if (_ayah.value?.surah != n) _ayah.value = null
+        val duration = p.durationMs
+        viewModelScope.launch {
+            val data = AyahRepository.load(getApplication(), n, duration)
+            if (ayahKey == key) _ayah.value = data
+        }
     }
 
     override fun onCleared() {

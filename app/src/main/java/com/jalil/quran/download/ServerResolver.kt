@@ -1,6 +1,7 @@
 package com.jalil.quran.download
 
 import android.content.Context
+import com.jalil.quran.data.AyahSync
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 import org.json.JSONObject
@@ -69,6 +70,34 @@ object ServerResolver {
         }
         return null
     }
+
+    /** mp3quran.net id of Sheikh Khalid Al-Jalil (needed by the ayah-timing endpoint), or null. */
+    fun parseReciterId(json: String): Int? {
+        val reciters = JSONObject(json).optJSONArray("reciters") ?: return null
+        for (i in 0 until reciters.length()) {
+            val r = reciters.optJSONObject(i) ?: continue
+            val name = r.optString("name")
+            val isJalil = (name.contains("الجليل") && name.contains("خالد")) ||
+                (name.contains("Jalil", ignoreCase = true) && name.contains("Khal", ignoreCase = true))
+            if (isJalil && r.has("id")) return r.optInt("id")
+        }
+        return null
+    }
+
+    /**
+     * Official ayah start times (ms) for one surah from mp3quran.net, or null if the
+     * reciter has no timing data (the caller then falls back to an estimate).
+     */
+    suspend fun fetchTimings(context: Context, surah: Int, ayahCount: Int, durationMs: Long): LongArray? =
+        withContext(Dispatchers.IO) {
+            val prefs = context.getSharedPreferences(PREFS, Context.MODE_PRIVATE)
+            var id = prefs.getInt("reciter_id", -1).takeIf { it > 0 }
+            if (id == null) {
+                id = parseReciterId(httpGet(API_URL)) ?: return@withContext null
+                prefs.edit().putInt("reciter_id", id).apply()
+            }
+            AyahSync.parseTimings(httpGet("https://mp3quran.net/api/v3/ayat_timing?surah=$surah&read=$id"), ayahCount, durationMs)
+        }
 
     private fun httpGet(url: String): String {
         val c = URL(url).openConnection() as HttpURLConnection

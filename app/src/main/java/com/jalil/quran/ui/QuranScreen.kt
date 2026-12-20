@@ -83,6 +83,7 @@ fun QuranScreen(vm: MainViewModel) {
     val surahs by vm.surahs.collectAsStateWithLifecycle()
     val player by vm.player.collectAsStateWithLifecycle()
     val downloading by vm.isDownloading.collectAsStateWithLifecycle()
+    val ayahData by vm.ayah.collectAsStateWithLifecycle()
     val isTv = LocalIsTv.current
     var toDelete by remember { mutableStateOf<SurahEntity?>(null) }
     val firstFocus = remember { FocusRequester() }
@@ -97,7 +98,11 @@ fun QuranScreen(vm: MainViewModel) {
         Column(Modifier.fillMaxSize().statusBarsPadding().navigationBarsPadding()) {
             // Player controls sit at the TOP so they are always visible when the app opens.
             if (player.currentNumber != null) PlayerPanel(player, vm)
-            LazyVerticalGrid(
+            val showAyah = ayahData?.surah != null && ayahData?.surah == player.currentNumber
+            if (showAyah) {
+                // While a surah with bundled text plays, the recited ayah fills the screen.
+                AyahView(ayahData!!, player.positionMs, Modifier.weight(1f).fillMaxWidth())
+            } else LazyVerticalGrid(
                 columns = GridCells.Adaptive(if (isTv) 300.dp else 280.dp),
                 modifier = Modifier.weight(1f).fillMaxWidth(),
                 contentPadding = PaddingValues(horizontal = if (isTv) 48.dp else 14.dp, vertical = 14.dp),
