@@ -53,3 +53,19 @@ jobs:
             --title "القرآن الكريم – خالد الجليل $TAG" \
             --notes "Baqara.apk = سورة البقرة وحدها. ثبّت JalilQuran.apk على الهاتف أو Android TV. حمّل السور مرة واحدة ثم استمع دون إنترنت." \
             --latest
+
+      # Direct download link for the test branch (works on TV browsers, no GitHub login):
+      # https://<owner>.github.io/<repo>/baqara-ayah.apk
+      - name: Publish test APKs to gh-pages
+        if: github.ref == 'refs/heads/feature/ayah-display'
+        run: |
+          mkdir -p /tmp/pub
+          cp app/build/outputs/apk/baqara/release/app-baqara-release.apk /tmp/pub/baqara-ayah.apk
+          cp app/build/outputs/apk/full/release/app-full-release.apk /tmp/pub/quran-ayah.apk
+          git fetch --depth=1 origin gh-pages
+          git worktree add /tmp/gp FETCH_HEAD
+          cp /tmp/pub/*.apk /tmp/gp/
+          cd /tmp/gp
+          git add -A
+          git -c user.name=ci -c user.email=ci@users.noreply.github.com commit -m "Test APKs from ${GITHUB_SHA::7}"
+          git push origin HEAD:gh-pages
